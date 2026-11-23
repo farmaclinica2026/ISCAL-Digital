@@ -91,7 +91,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
               <ShieldAlert className="w-8 h-8 text-blue-600/80" />
             </div>
             <p className="h-14 flex items-center justify-center text-center text-[10px] font-bold text-gray-700 mt-2 leading-tight uppercase">
-              Profilaxia Antibiótica<br/>Perioperatória
+              ANTIBIOTICOPROFILAXIA<br/>PERIOPERATÓRIA
             </p>
           </button>
 

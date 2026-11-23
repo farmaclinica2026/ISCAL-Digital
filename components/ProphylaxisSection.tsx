@@ -53,7 +53,7 @@ const ProphylaxisSection: React.FC<ProphylaxisSectionProps> = ({ onBack }) => {
             <img src="/pwa-192x192.svg" alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
           </div>
           <div className="flex flex-col min-w-0">
-            <h2 className="text-sm font-black text-blue-800 uppercase leading-none truncate">Profilaxia Perioperatória</h2>
+            <h2 className="text-sm font-black text-blue-800 uppercase leading-tight">ANTIBIOTICOPROFILAXIA PERIOPERATÓRIA</h2>
             <div className="mt-1.5 flex flex-col">
                <span className="text-[9px] text-gray-400 font-bold uppercase tracking-tight leading-tight">
                  NORMA TÉCNICA - SPCIH-015
