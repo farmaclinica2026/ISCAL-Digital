@@ -4,28 +4,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>ISCAL Digital - Protocolos</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="apple-touch-icon" href="/pwa-192x192.svg">
-    <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#00579D">
+    <title>ISCAL Digital</title>
+    <meta name="description" content="Este aplicativo é uma ferramenta de consulta rápida para profissionais de saúde, baseado em diretrizes institucionais e bases de dados de referência. Uso exclusivo profissional." />
+    <meta property="og:title" content="ISCAL Digital" />
+    <meta property="og:description" content="Este aplicativo é uma ferramenta de consulta rápida para profissionais de saúde, baseado em diretrizes institucionais e bases de dados de referência. Uso exclusivo profissional." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/pwa-192x192.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#00579D" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ISCAL" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="/app.js" defer></script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
 
-    <!-- Botão de Atualização do PWA (Surgirá no canto inferior esquerdo caso haja uma nova versão instalada) -->
-    <button id="btnAtualizar" style="display:none;" class="fixed bottom-6 left-6 z-50 bg-[#00579D] hover:bg-[#004680] text-white font-bold text-[11px] px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-2.5 cursor-pointer border border-white/20 select-none animate-bounce uppercase tracking-wider">
-      <svg class="w-4 h-4 animate-spin" style="animation-duration: 3s;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H17"></path>
-      </svg>
-      Nova versão disponível — atualizar
-    </button>
-
-    <script src="/app.js"></script>
+    <!-- Aviso de Atualização do PWA (exibido quando uma nova versão é instalada durante consulta ativa) -->
+    <aside
+      id="aviso-atualizacao"
+      role="status"
+      aria-live="polite"
+      hidden
+      class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm z-50 bg-white border border-blue-200 rounded-2xl p-4 text-slate-800"
+    >
+      <div class="flex flex-col gap-3">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wide text-[#00579D]">Nova versão disponível</p>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            Uma atualização foi instalada. Você pode atualizar agora ou continuar sua consulta.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="atualizar-agora"
+            type="button"
+            class="flex-1 bg-[#00579D] hover:bg-[#004680] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-colors cursor-pointer"
+          >
+            Atualizar agora
+          </button>
+          <button
+            id="atualizar-depois"
+            type="button"
+            class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors cursor-pointer"
+          >
+            Depois
+          </button>
+        </div>
+      </div>
+    </aside>
   </body>
 </html>

@@ -132,6 +132,9 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
             </div>
           </div>
         </motion.button>
+        <p className="mt-4 text-center text-[10px] text-slate-400 font-medium">
+          Versão 1.0
+        </p>
       </main>
     </div>
   );

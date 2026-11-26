@@ -1,0 +1,62 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1c2940;
+  background: #eef3fb;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; line-height: 1.55; }
+
+.container { width: min(760px, calc(100% - 32px)); margin: 48px auto; }
+
+h1 { font-size: clamp(1.85rem, 4vw, 2.8rem); line-height: 1.15; margin: 12px 0; }
+
+h2 { margin: 0 0 8px; font-size: 1.25rem; }
+
+.etiqueta {
+  display: inline-block; background: #dce9ff; color: #12439a;
+  padding: 5px 12px; border-radius: 999px; font-weight: 700;
+  font-size: .82rem;
+}
+
+.estado { color: #32587e; font-weight: 600; }
+
+.cartao, .aviso {
+  background: white; border: 1px solid #d9e3ef; padding: 24px;
+  border-radius: 18px; margin-top: 24px; box-shadow: 0 8px 24px #294d7d12;
+}
+
+fieldset { border: 0; padding: 0; margin: 22px 0; }
+
+legend { margin-bottom: 14px; font-weight: 700; }
+
+label { display: flex; align-items: start; gap: 10px; padding: 10px 0; cursor: pointer; }
+
+input[type="radio"] { margin-top: 5px; accent-color: #12439a; }
+
+button {
+  appearance: none; background: #12439a; border: 2px solid #12439a;
+  color: white; padding: 11px 16px; border-radius: 10px;
+  cursor: pointer; font: inherit; font-weight: 700;
+}
+
+button:hover { filter: brightness(1.1); }
+
+button:focus-visible { outline: 3px solid #f4b100; outline-offset: 2px; }
+
+button.secundario { background: white; color: #12439a; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.aviso { border-color: #9ebff3; background: #f6faff; }
+
+[hidden] { display: none !important; }
+
+.rodape { color: #586981; font-size: .88rem; margin-top: 25px; }
+
+@media (max-width: 520px) {
+  .container { margin: 24px auto; }
+  .cartao, .aviso { padding: 18px; }
+}

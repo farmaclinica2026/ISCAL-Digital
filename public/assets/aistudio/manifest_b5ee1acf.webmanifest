@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Meu PWA com Atualização Automática",
+  "short_name": "Meu PWA",
+  "description": "PWA estático com detecção de atualizações e armazenamento offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "pt-BR",
+  "background_color": "#eef3fb",
+  "theme_color": "#12439a",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

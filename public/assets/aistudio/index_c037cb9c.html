@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#12439a" />
+    <meta name="description" content="Exemplo de PWA com atualizações automáticas e proteção das respostas." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+    <title>Meu PWA — Atualização automática</title>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <span class="etiqueta">PWA de demonstração</span>
+        <h1>Atualização automática</h1>
+        <p>Este aplicativo verifica novas versões quando você abre, retorna ou continua usando o site.</p>
+        <p id="estado-pwa" class="estado" role="status" aria-live="polite">Preparando aplicativo…</p>
+      </header>
+
+      <section class="cartao" aria-labelledby="titulo-teste">
+        <h2 id="titulo-teste">Teste de preservação das respostas</h2>
+        <p>Marque uma alternativa. A escolha ficará salva no aparelho mesmo após recarregar a página.</p>
+        <fieldset>
+          <legend>O que permite a um PWA abrir páginas já armazenadas sem internet?</legend>
+          <label><input type="radio" name="resposta" value="a" /> Uma API externa obrigatória.</label>
+          <label><input type="radio" name="resposta" value="b" /> Um Service Worker e o armazenamento em cache.</label>
+          <label><input type="radio" name="resposta" value="c" /> Uma inteligência artificial.</label>
+        </fieldset>
+        <button id="limpar-resposta" class="secundario" type="button">Limpar resposta</button>
+      </section>
+
+      <section id="aviso-atualizacao" class="aviso" role="status" aria-live="polite" hidden>
+        <h2>Nova versão disponível</h2>
+        <p>Uma atualização foi instalada. Sua resposta de teste já está salva. Você pode atualizar agora ou continuar por enquanto.</p>
+        <div class="acoes">
+          <button id="atualizar-agora" type="button">Atualizar agora</button>
+          <button id="atualizar-depois" class="secundario" type="button">Depois</button>
+        </div>
+      </section>
+
+      <p class="rodape">Para usar este sistema no seu site real, veja o arquivo <code>LEIA-ME.md</code>. Não substitua seu simulado por este exemplo.</p>
+    </main>
+  </body>
+</html>

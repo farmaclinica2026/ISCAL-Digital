@@ -19,6 +19,16 @@ const App: React.FC = () => {
   });
   const [showConsentReview, setShowConsentReview] = useState<boolean>(false);
 
+  // Protege consultas ativas contra recarregamento automático do Service Worker
+  useEffect(() => {
+    const win = window as Window & { pwaPodeRecarregar?: () => boolean };
+    win.pwaPodeRecarregar = () => {
+      const modalAberto = !consentAccepted || showConsentReview;
+      const temOcupado = Boolean(document.querySelector('[data-pwa-ocupado="true"]'));
+      return view === 'home' && !modalAberto && !temOcupado;
+    };
+  }, [view, consentAccepted, showConsentReview]);
+
   // Handle PWA installation prompt
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: BeforeInstallPromptEvent) => {
@@ -163,6 +173,9 @@ const App: React.FC = () => {
               </p>
               <p className="text-[11px] text-[#00579D] font-bold uppercase tracking-wide group-hover:underline">
                 © ISCAL – Irmandade da Santa Casa de Londrina • <span className="underline font-black text-[#00579D]">Ver Termo de Ciência</span>
+              </p>
+              <p className="text-[10px] text-slate-400 font-medium">
+                Versão 1.0
               </p>
             </motion.button>
           </div>
