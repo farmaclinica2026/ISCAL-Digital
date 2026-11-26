@@ -2,7 +2,6 @@
 (() => {
   "use strict";
 
-  const INTERVALO_VERIFICACAO = 15 * 60 * 1000; // 15 minutos
   const aviso = document.getElementById("aviso-atualizacao");
   const atualizarAgora = document.getElementById("atualizar-agora");
   const atualizarDepois = document.getElementById("atualizar-depois");
@@ -79,22 +78,8 @@
         }
       }
 
-      // Ao abrir o app.
+      // Verifica atualização apenas ao abrir ou recarregar a página manualmente.
       await verificarAtualizacao();
-
-      // Ao retornar ao app após deixá-lo em segundo plano.
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") {
-          void verificarAtualizacao();
-        }
-      });
-
-      // Verifica periodicamente enquanto estiver aberto e visível.
-      window.setInterval(() => {
-        if (document.visibilityState === "visible") {
-          void verificarAtualizacao();
-        }
-      }, INTERVALO_VERIFICACAO);
     } catch (erro) {
       console.error("Erro ao registrar o Service Worker:", erro);
     }
