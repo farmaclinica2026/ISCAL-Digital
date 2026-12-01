@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { WifiOff } from 'lucide-react';
 import { AppView } from './types';
 import Home from './components/Home';
 import ProphylaxisSection from './components/ProphylaxisSection';
@@ -18,6 +19,9 @@ const App: React.FC = () => {
     }
   });
   const [showConsentReview, setShowConsentReview] = useState<boolean>(false);
+  const [isOnline, setIsOnline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
 
   // Protege consultas ativas contra recarregamento automático do Service Worker
   useEffect(() => {
@@ -29,6 +33,20 @@ const App: React.FC = () => {
     };
   }, [view, consentAccepted, showConsentReview]);
 
+  // Monitora status off-line para feedback visual ao usuário sem internet
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
   // Handle PWA installation prompt
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: BeforeInstallPromptEvent) => {
@@ -36,10 +54,16 @@ const App: React.FC = () => {
       setDeferredPrompt(e);
     };
 
+    const handleAppInstalled = () => {
+      setDeferredPrompt(null);
+    };
+
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', handleAppInstalled);
     };
   }, []);
 
@@ -132,6 +156,16 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      {!isOnline && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-amber-900 text-[11px] font-semibold flex items-center justify-center gap-2"
+        >
+          <WifiOff className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
+          <span>Sem internet — modo off-line ativo com protocolos e cálculos disponíveis</span>
+        </div>
+      )}
       <AnimatePresence>
         {!consentAccepted && (
           <ConsentModal 

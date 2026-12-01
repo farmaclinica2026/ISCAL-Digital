@@ -48,6 +48,10 @@ function getOrCreateSessionId(): string {
  */
 export function registrarAcessoAntibioticoprofilaxia(): void {
   try {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return;
+    }
+
     const anonymous_id = getOrCreateAnonymousId();
     const session_id = getOrCreateSessionId();
 

@@ -1,7 +1,7 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { ShieldAlert, Activity, Info, Download } from 'lucide-react';
+import { ShieldAlert, Activity, Info, Download, Share, X } from 'lucide-react';
 import { AppView } from '../types';
 
 interface HomeProps { 
@@ -12,6 +12,18 @@ interface HomeProps {
 }
 
 const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowConsent }) => {
+  const [isIOSNotInstalled, setIsIOSNotInstalled] = useState(false);
+  const [showIOSGuide, setShowIOSGuide] = useState(false);
+
+  useEffect(() => {
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+    const ua = window.navigator.userAgent.toLowerCase();
+    const isIOS = /iphone|ipad|ipod/.test(ua);
+    setIsIOSNotInstalled(isIOS && !isStandalone);
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 pb-10">
       {/* Header SUS Style */}
@@ -59,17 +71,27 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
             Protocolos de Segurança
           </motion.p>
 
-          {canInstall && (
+          {canInstall ? (
             <motion.button
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               onClick={onInstall}
-              className="mt-6 bg-white text-[#00579D] px-6 py-2.5 rounded-2xl text-xs font-black uppercase shadow-2xl flex items-center gap-2 mx-auto active:scale-95 transition-transform"
+              className="mt-6 bg-white text-[#00579D] px-6 py-2.5 rounded-2xl text-xs font-black uppercase shadow-2xl flex items-center gap-2 mx-auto active:scale-95 transition-transform cursor-pointer"
             >
               <Download className="w-4 h-4" />
-              Instalar Aplicativo
+              Instalar Aplicativo (Off-line)
             </motion.button>
-          )}
+          ) : isIOSNotInstalled ? (
+            <motion.button
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              onClick={() => setShowIOSGuide(true)}
+              className="mt-6 bg-white/95 text-[#00579D] px-5 py-2.5 rounded-2xl text-xs font-black uppercase shadow-2xl flex items-center gap-2 mx-auto active:scale-95 transition-transform cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+              Salvar para Acesso Off-line
+            </motion.button>
+          ) : null}
         </div>
       </header>
 
@@ -136,6 +158,40 @@ const Home: React.FC<HomeProps> = ({ onNavigate, canInstall, onInstall, onShowCo
           Versão 1.0
         </p>
       </main>
+
+      {showIOSGuide && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-black text-[#00579D] uppercase">Acesso Off-line no iPhone / iPad</h3>
+              <button
+                onClick={() => setShowIOSGuide(false)}
+                className="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 cursor-pointer"
+                aria-label="Fechar"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <ol className="text-xs text-slate-600 space-y-2.5 list-decimal pl-4 leading-relaxed">
+              <li>
+                Toque no botão <span className="inline-flex items-center gap-1 font-bold text-slate-800"><Share className="w-3.5 h-3.5 text-[#00579D]" /> Compartilhar</span> na barra do Safari.
+              </li>
+              <li>
+                Role as opções e selecione <span className="font-bold text-slate-800">Adicionar à Tela de Início</span>.
+              </li>
+              <li>
+                Abra pelo ícone criado na tela inicial para consultar os protocolos mesmo sem internet.
+              </li>
+            </ol>
+            <button
+              onClick={() => setShowIOSGuide(false)}
+              className="w-full py-2.5 bg-[#00579D] text-white rounded-2xl text-xs font-bold uppercase tracking-wider cursor-pointer"
+            >
+              Entendi
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
