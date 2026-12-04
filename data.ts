@@ -31,7 +31,7 @@ export const protocols: Protocol[] = [
     inductionDose: '2g + 500mg',
     intraOp: 'X',
     duration: '24-48h',
-    postOpInterval: '1g 8/8h (Cef) + 500mg 12/12h (Metro)'
+    postOpInterval: '1g 12/12h (Cef) + 500mg 12/12h (Metro)'
   },
   {
     id: 'cp-4',
