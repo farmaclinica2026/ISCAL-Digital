@@ -65,7 +65,7 @@ const ProtocolTable: React.FC<ProtocolTableProps> = ({ protocols }) => {
                 <tr key={protocol.id} className="hover:bg-slate-50 transition-colors">
                   {/* Padding reduzido e break-words para quebra de texto */}
                   <td className="px-4 py-4 align-top break-words">
-                    <div className="font-semibold text-gray-900">{protocol.procedure}</div>
+                    <div className="font-semibold text-gray-900 whitespace-pre-line">{protocol.procedure}</div>
                     <div className="text-xs text-blue-600 mt-1 font-medium">{protocol.category}</div>
                      {isHighRisk && (
                       <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800 mt-1">

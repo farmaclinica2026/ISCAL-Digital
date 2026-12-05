@@ -41,7 +41,7 @@ export const protocols: Protocol[] = [
     inductionDose: '2g + 500mg',
     intraOp: 'X',
     duration: '24-72h (dependendo da extensão da contaminação, tipo de fratura e da estabilidade cirúrgica)',
-    postOpInterval: '1g 8/8h (Cef) + 500mg 12/12h (Metro)'
+    postOpInterval: '1g 12/12h (Cef) + 500mg 12/12h (Metro)'
   },
   {
     id: 'cp-5',
@@ -104,16 +104,6 @@ export const protocols: Protocol[] = [
     intraOp: '1g 4/4h',
     duration: '24h',
     postOpInterval: '1g 8/8h'
-  },
-  {
-    id: 'card-1c',
-    category: 'Cardíaca',
-    procedure: 'Transplante cardíaco',
-    antibiotic: 'Cefuroxima',
-    inductionDose: '1,5g',
-    intraOp: '750mg 4/4h',
-    duration: '24h',
-    postOpInterval: '1,5g 12/12h'
   },
   {
     id: 'card-2',
@@ -347,7 +337,7 @@ export const protocols: Protocol[] = [
     inductionDose: '875/125mg',
     intraOp: '-',
     duration: '5 dias',
-    postOpInterval: '875/125mg'
+    postOpInterval: '875/125mg de 12/12h'
   },
   {
     id: 'gastro-22',
@@ -412,19 +402,9 @@ export const protocols: Protocol[] = [
     postOpInterval: '1,5g 12/12h'
   },
   {
-    id: 'neuro-5',
-    category: 'Neurológica',
-    procedure: 'Cisto pilonidal, plicoma',
-    antibiotic: 'Não indicado',
-    inductionDose: '-',
-    intraOp: '-',
-    duration: '-',
-    postOpInterval: '-'
-  },
-  {
     id: 'neuro-6',
     category: 'Neurológica',
-    procedure: 'Fístula liquórica** e pneumoencéfalo Pós-trauma: Obs.: eficácia não Estabelecida',
+    procedure: 'Fístula liquórica* e pneumoencéfalo Pós-trauma.\nObs.: eficácia não Estabelecida',
     antibiotic: 'Cefuroxima',
     inductionDose: '1,5g',
     intraOp: '750mg 4/4h',

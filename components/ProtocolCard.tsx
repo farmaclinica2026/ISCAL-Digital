@@ -13,7 +13,7 @@ const ProtocolCard: React.FC<ProtocolCardProps> = ({ protocol }) => {
   return (
     <div className={`bg-white rounded-lg shadow-sm border ${isNoAntibiotic ? 'border-gray-200' : 'border-l-4 border-l-blue-500 border-y-gray-200 border-r-gray-200'} p-5 hover:shadow-md transition-shadow`}>
       <div className="flex justify-between items-start mb-3">
-        <h3 className="text-lg font-bold text-gray-800 leading-tight">
+        <h3 className="text-lg font-bold text-gray-800 leading-tight whitespace-pre-line">
           {protocol.procedure}
         </h3>
         <span className="text-xs font-semibold text-gray-500 bg-gray-100 px-2 py-1 rounded-full whitespace-nowrap ml-2">
