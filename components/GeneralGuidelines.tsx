@@ -31,6 +31,7 @@ const GeneralGuidelines: React.FC = () => {
             <li><strong>Cefalosporinas:</strong> Administrar em 5 min.</li>
             <li><strong>Aminoglicosídeo/Clindamicina:</strong> em 20 a 30 min.</li>
             <li><strong>Vancomicina:</strong> em 45 a 60 min.</li>
+            <li><strong>Teicoplanina:</strong> possibilidade IM ou em bolus.</li>
           </ul>
         </div>
 
