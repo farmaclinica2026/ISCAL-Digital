@@ -78,7 +78,7 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({ categories, selectedCat
           onChange={(e) => handleSelect(e.target.value)}
           className="appearance-none w-full bg-blue-50 border border-blue-200 text-blue-900 py-3 px-4 pr-8 rounded-lg leading-tight focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition-shadow cursor-pointer font-medium"
         >
-          <option value="Todos">Todas as Categorias</option>
+          <option value="Todos">Especialidades Médicas</option>
           {categories.map((cat) => (
             <option key={cat} value={cat}>
               {cat}
